@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>IoT Dashboard</title>
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+			rel="stylesheet" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+			rel="stylesheet" />
+		<link rel="stylesheet" href="./css/style.css" />
+	</head>
+	<body>
+		<div class="container-fluid px-0">
+			<header class="md-header px-3 px-md-4">
+				<div
+					class="page-width d-flex align-items-center justify-content-between">
+					<div class="d-flex align-items-center gap-3">
+						<strong class="brand-title">YoloHome</strong>
+						<nav class="top-nav" aria-label="Page navigation">
+							<a href="./index.html" class="top-nav-link"
+								>Open Dashboard</a
+							>
+							<a
+								href="./control.html"
+								class="top-nav-link is-active"
+								>Open Control Page</a
+							>
+						</nav>
+					</div>
+					<button
+						id="logoutBtn"
+						class="md-btn md-btn-outline"
+						style="
+							height: 2rem;
+							padding: 0 0.8rem;
+							font-size: 0.82rem;
+						">
+						Logout
+					</button>
+				</div>
+			</header>
+
+			<main class="page-width py-4 py-md-5">
+				<section id="dashboard">
+					<div class="row g-3 g-md-4">
+						<div class="col-12 col-md-6 col-xl-6">
+							<article class="md-card h-100">
+								<div
+									class="d-flex justify-content-between align-items-center mb-3">
+									<p class="card-label mb-0">Fan Control</p>
+									<span
+										id="fanState"
+										class="fan-state fan-state-off"
+										>OFF</span
+									>
+								</div>
+								<div class="d-flex flex-wrap gap-2">
+									<button
+										type="button"
+										id="fanOnBtn"
+										class="md-btn md-btn-primary">
+										Turn ON
+									</button>
+									<button
+										type="button"
+										id="fanOffBtn"
+										class="md-btn md-btn-outline">
+										Turn OFF
+									</button>
+								</div>
+
+								<p class="meta-text mt-2 mb-0">
+									Last command:
+									<span id="fanUpdatedAt">--</span>
+								</p>
+							</article>
+						</div>
+
+						<div class="col-12 col-md-6 col-xl-6">
+							<article class="md-card h-100">
+								<div
+									class="d-flex justify-content-between align-items-center mb-3">
+									<p class="card-label mb-0">Light Control</p>
+									<span
+										id="lightStateText"
+										class="fan-state fan-state-off"
+										>OFF</span
+									>
+								</div>
+								<div class="d-flex flex-wrap gap-2">
+									<button
+										type="button"
+										id="lightOnBtn"
+										class="md-btn md-btn-primary">
+										Turn ON
+									</button>
+									<button
+										type="button"
+										id="lightOffBtn"
+										class="md-btn md-btn-outline">
+										Turn OFF
+									</button>
+								</div>
+								<p class="meta-text mt-2 mb-0">
+									Last command:
+									<span id="lightUpdatedAt">--</span>
+								</p>
+							</article>
+						</div>
+						<div class="col-12 col-md-6 col-xl-6">
+							<article class="md-card h-100">
+								<div
+									class="d-flex justify-content-between align-items-center mb-3">
+									<p class="card-label mb-0">Door Control</p>
+									<span
+										id="doorState"
+										class="fan-state fan-state-off"
+										>CLOSED</span
+									>
+								</div>
+								<div class="d-flex flex-wrap gap-2">
+									<button
+										type="button"
+										id="doorOpenBtn"
+										class="md-btn md-btn-primary">
+										Open
+									</button>
+									<button
+										type="button"
+										id="doorCloseBtn"
+										class="md-btn md-btn-outline">
+										Close
+									</button>
+								</div>
+								<p class="meta-text mt-2 mb-0">
+									Last command:
+									<span id="doorUpdatedAt">--</span>
+								</p>
+							</article>
+						</div>
+
+						<div class="col-12 col-md-6 col-xl-6">
+							<article class="md-card h-100">
+								<div
+									class="d-flex justify-content-between align-items-center mb-3">
+									<p class="card-label mb-0">Anti-Theft Mode</p>
+									<span
+										id="antiTheftState"
+										class="fan-state fan-state-off"
+										>OFF</span
+									>
+								</div>
+								<div class="d-flex flex-wrap gap-2">
+									<button
+										type="button"
+										id="antiTheftOnBtn"
+										class="md-btn md-btn-primary">
+										Enable
+									</button>
+									<button
+										type="button"
+										id="antiTheftOffBtn"
+										class="md-btn md-btn-outline">
+										Disable
+									</button>
+								</div>
+								<p class="meta-text mt-2 mb-0">
+									Last command:
+									<span id="antiTheftUpdatedAt">--</span>
+								</p>
+							</article>
+						</div>
+					</div>
+				</section>
+
+				<section id="history" class="mt-4 mt-md-5">
+					<article class="md-card mt-3">
+						<div
+							class="d-flex justify-content-between align-items-center mb-2">
+							<h3 class="section-title mb-0">Activity Log</h3>
+							<span class="meta-text">Recent actions</span>
+						</div>
+						<ul id="activityLog" class="activity-list mb-0">
+							<li class="meta-text">No activity yet</li>
+						</ul>
+					</article>
+				</section>
+			</main>
+		</div>
+
+		<script src="./js/api.js"></script>
+		<script src="./js/ui.js"></script>
+	</body>
+</html>

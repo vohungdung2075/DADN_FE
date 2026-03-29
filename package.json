@@ -1,0 +1,11 @@
+{
+	"name": "dadn",
+	"version": "1.0.0",
+	"main": "client/login.html",
+	"scripts": {
+		"start": "python -m http.server 5500 --bind 127.0.0.1 --directory client",
+		"dev": "python -m http.server 5500 --bind 127.0.0.1 --directory client",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"description": "Frontend-only MVP IoT dashboard with mock realtime data"
+}
